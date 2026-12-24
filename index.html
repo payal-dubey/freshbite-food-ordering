@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FreshBite - order food online from the best restaurants. Free Web Development Internship Online task (Data Alcott Systems).">
+  <title>FreshBite - Online Food Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">🍕 Fresh<span>Bite</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-nav="home">Home</a></li>
+      <li><a href="#restaurants" data-nav="restaurants">Restaurants</a></li>
+      <li><a href="#menu" data-nav="menu">Menu</a></li>
+      <li><a href="#about" data-nav="about">About</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
+      <li><a href="#account" data-nav="account" id="navAccount"><i class="fa-regular fa-user"></i> Login</a></li>
+      <li><a href="#cart" data-nav="cart" class="cart-link"><i class="fa-solid fa-bag-shopping"></i> Cart <span class="cart-count" id="cartCount">0</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="pill">🔥 Free delivery on orders above ₹499</span>
+        <h1>Hot, fresh &amp; delicious food <em>at your door</em></h1>
+        <p>Browse top restaurants, build your cart and track your order live. Comfort food, made with love.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Order Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#restaurants" class="btn btn-outline">Explore Restaurants</a>
+        </div>
+        <form class="hero-search" id="heroSearch">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="heroSearchInput" placeholder="Search pizza, biryani, burger..." aria-label="Search food">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="plate">🍕</div>
+        <span class="float f1">🍔</span><span class="float f2">🍜</span><span class="float f3">🥗</span><span class="float f4">🍰</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+    <h2 class="section-title">Browse by <span>category</span></h2>
+    <div class="cat-grid" id="homeCategories"></div>
+  </div>
+
+  <div class="container section">
+    <h2 class="section-title">Featured <span>dishes</span></h2>
+    <div class="food-grid" id="featuredGrid"></div>
+  </div>
+
+  <div class="container section">
+    <h2 class="section-title">Special <span>offers</span></h2>
+    <div class="offer-grid" id="offerGrid"></div>
+  </div>
+
+  <div class="container section">
+    <h2 class="section-title">Top rated <span>restaurants</span></h2>
+    <div class="rest-grid" id="homeRestaurants"></div>
+  </div>
+</section>
+
+<!-- ============ RESTAURANTS ============ -->
+<section class="view" id="view-restaurants">
+  <div class="container section">
+    <h1 class="page-title">Restaurants <span>near you</span></h1>
+    <div class="filters">
+      <select id="rCuisine" aria-label="Cuisine"></select>
+      <select id="rRating" aria-label="Rating">
+        <option value="0">Any rating</option>
+        <option value="4.5">4.5+ ★</option>
+        <option value="4">4.0+ ★</option>
+        <option value="3.5">3.5+ ★</option>
+      </select>
+      <select id="rPrice" aria-label="Price">
+        <option value="0">Any price</option>
+        <option value="1">₹ Budget</option>
+        <option value="2">₹₹ Mid-range</option>
+        <option value="3">₹₹₹ Premium</option>
+      </select>
+      <button class="btn btn-outline btn-sm" id="rReset">Reset</button>
+    </div>
+    <div class="rest-grid" id="restGrid"></div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="view" id="view-menu">
+  <div class="container section">
+    <h1 class="page-title">Our <span>menu</span></h1>
+    <div id="menuRestBanner"></div>
+    <div class="filters">
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="mSearch" placeholder="Search dishes..." aria-label="Search dishes"></div>
+      <select id="mDiet" aria-label="Dietary filter">
+        <option value="all">All diets</option>
+        <option value="veg">🟢 Veg</option>
+        <option value="nonveg">🔴 Non-Veg</option>
+        <option value="vegan">🌱 Vegan</option>
+        <option value="gf">🌾 Gluten-Free</option>
+      </select>
+      <select id="mSort" aria-label="Sort">
+        <option value="pop">Most popular</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="rate">Top rated</option>
+      </select>
+    </div>
+    <div class="chips" id="mChips"></div>
+    <div class="food-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CART ============ -->
+<section class="view" id="view-cart">
+  <div class="container section">
+    <h1 class="page-title">Your <span>cart</span></h1>
+    <div class="cart-layout" id="cartLayout"></div>
+  </div>
+</section>
+
+<!-- ============ CHECKOUT ============ -->
+<section class="view" id="view-checkout">
+  <div class="container section">
+    <h1 class="page-title"><span>Checkout</span></h1>
+    <div class="cart-layout" id="checkoutLayout"></div>
+  </div>
+</section>
+
+<!-- ============ ORDER TRACKING ============ -->
+<section class="view" id="view-track">
+  <div class="container section narrow" id="trackBox"></div>
+</section>
+
+<!-- ============ ACCOUNT ============ -->
+<section class="view" id="view-account">
+  <div class="container section">
+    <h1 class="page-title">My <span>account</span></h1>
+    <div class="tabs" id="accTabs">
+      <button data-tab="profile" class="active">Profile</button>
+      <button data-tab="orders">Order History</button>
+      <button data-tab="addresses">Saved Addresses</button>
+      <button data-tab="wishlist">Wishlist</button>
+    </div>
+    <div id="accBody"></div>
+  </div>
+</section>
+
+<!-- ============ LOGIN / REGISTER ============ -->
+<section class="view" id="view-login">
+  <div class="container section narrow">
+    <div class="auth-card">
+      <div class="tabs" id="authTabs">
+        <button data-auth="login" class="active">Login</button>
+        <button data-auth="register">Register</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <label>Email<input type="email" id="lEmail" placeholder="you@example.com" autocomplete="email"></label>
+        <label>Password<input type="password" id="lPass" placeholder="••••••" autocomplete="current-password"></label>
+        <p class="form-error" id="lError"></p>
+        <button class="btn btn-primary btn-block" type="submit">Login</button>
+        <p class="muted small">Demo account: <b>demo@freshbite.com</b> / <b>demo123</b></p>
+      </form>
+      <form id="registerForm" class="hidden" novalidate>
+        <label>Full name<input type="text" id="rName" placeholder="Your name" autocomplete="name"></label>
+        <label>Email<input type="email" id="rEmail" placeholder="you@example.com" autocomplete="email"></label>
+        <label>Phone<input type="tel" id="rPhone" placeholder="10-digit mobile number" autocomplete="tel"></label>
+        <label>Password<input type="password" id="rPass" placeholder="Min 6 characters" autocomplete="new-password"></label>
+        <p class="form-error" id="rError"></p>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="view-about">
+  <div class="container section">
+    <h1 class="page-title">Our <span>story</span></h1>
+    <div class="about-grid">
+      <div>
+        <p class="lead">FreshBite started in 2019 in a tiny kitchen with one belief: good food should reach your table hot, fast and honest.</p>
+        <p>Today we partner with hundreds of local kitchens, from neighbourhood dhabas to artisan bakeries, and deliver smiles in under 30 minutes. Every restaurant on FreshBite is hand-picked for quality, hygiene and flavour.</p>
+        <div class="stats">
+          <div><b>500+</b><span>Restaurants</span></div>
+          <div><b>1M+</b><span>Orders delivered</span></div>
+          <div><b>4.8★</b><span>Average rating</span></div>
+        </div>
+      </div>
+      <div class="about-art">👩‍🍳</div>
+    </div>
+    <h2 class="section-title">Meet the <span>team</span></h2>
+    <div class="team-grid">
+      <div class="team-card"><div class="avatar">👨‍🍳</div><h3>Arjun Mehta</h3><p>Founder &amp; Head Chef</p></div>
+      <div class="team-card"><div class="avatar">👩‍💼</div><h3>Priya Nair</h3><p>Operations Lead</p></div>
+      <div class="team-card"><div class="avatar">🧑‍💻</div><h3>Rohan Das</h3><p>Tech Lead</p></div>
+      <div class="team-card"><div class="avatar">🛵</div><h3>Sana Khan</h3><p>Delivery Head</p></div>
+    </div>
+    <h2 class="section-title">Awards &amp; <span>recognition</span></h2>
+    <div class="awards">
+      <div>🏆 Best Food Delivery App 2024</div>
+      <div>🥇 Customer Choice Award 2023</div>
+      <div>🌿 Green Packaging Pioneer 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" id="view-contact">
+  <div class="container section">
+    <h1 class="page-title">Get in <span>touch</span></h1>
+    <div class="contact-grid">
+      <div>
+        <div class="info-card"><i class="fa-solid fa-location-dot"></i><div><b>Address</b><br>12, Food Street, T. Nagar, Chennai 600017</div></div>
+        <div class="info-card"><i class="fa-solid fa-clock"></i><div><b>Hours</b><br>Mon - Sun: 9:00 AM - 11:30 PM</div></div>
+        <div class="info-card"><i class="fa-solid fa-phone"></i><div><b>Phone</b><br>+91 98765 43210</div></div>
+        <div class="info-card"><i class="fa-solid fa-envelope"></i><div><b>Email</b><br>hello@freshbite.com</div></div>
+        <iframe class="map" title="FreshBite location map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=80.2200%2C13.0300%2C80.2500%2C13.0500&amp;layer=mapnik"></iframe>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <h3>Send us a message</h3>
+        <label>Name<input type="text" id="cName"></label>
+        <label>Email<input type="email" id="cEmail"></label>
+        <label>Message<textarea id="cMsg" rows="5"></textarea></label>
+        <p class="form-error" id="cError"></p>
+        <button class="btn btn-primary btn-block" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><div class="logo light">🍕 Fresh<span>Bite</span></div><p>Hot, fresh &amp; delicious food delivered to your door.</p></div>
+    <div><h4>Quick links</h4><a href="#home">Home</a><a href="#menu">Menu</a><a href="#restaurants">Restaurants</a><a href="#about">About</a></div>
+    <div><h4>Help</h4><a href="#contact">Contact us</a><a href="#account">My account</a><a href="#cart">Cart</a></div>
+    <div><h4>Project</h4><p>Data Alcott Systems<br>Free Web Development Internship<br>Task WD-EC-001</p></div>
+  </div>
+  <div class="copy">© 2026 FreshBite. Built with HTML, CSS &amp; JavaScript.</div>
+</footer>
+
+<!-- Modal (product detail / payment) -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
