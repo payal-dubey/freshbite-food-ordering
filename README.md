@@ -1,9 +1,9 @@
 # 🍕 FreshBite - Online Food Ordering
 
-A fully functional, frontend-only food ordering website built for the **Data Alcott Systems - Free Web Development Internship Online** (Task ID: WD-EC-001, Student Code: DAS-EC-001).
+A fully functional, frontend-only food ordering website built for the **Data Alcott Systems - Free Web Development Internship Online** (Task ID: WD-EC-001, Student Code: DAS015412).
 
 - **Task link:** https://www.freeinternships.in/blog/
-- **Live site:** _add your GitHub Pages / Netlify / Vercel URL here_
+- **Live site:** https://payal-dubey.github.io/freshbite-food-ordering/
 - **Demo video:** _add your YouTube link here_
 
 ## Tech stack
@@ -21,6 +21,17 @@ Just open `index.html` in a browser (no build step). Demo login: `demo@freshbite
 
 ## Design
 Orange `#FF6B35`, Cream `#FFF8F0`, Dark Brown `#2D1B12`; fully responsive with a hamburger menu on mobile.
+
+## Screenshots
+| Home (desktop) | Home (mobile) |
+|---|---|
+| ![Home desktop](screenshots/01-home-desktop.png) | ![Home mobile](screenshots/02-home-mobile.png) |
+
+| Menu | Cart | Checkout | Order tracking |
+|---|---|---|---|
+| ![Menu](screenshots/04-menu-vegan-filter-desktop.png) | ![Cart](screenshots/06-cart-desktop.png) | ![Checkout](screenshots/07-checkout-desktop.png) | ![Tracking](screenshots/09-order-tracking-desktop.png) |
+
+More screenshots are in the [`screenshots/`](screenshots) folder. The project report is in [`report/`](report).
 
 ## Files
 - `index.html` - structure

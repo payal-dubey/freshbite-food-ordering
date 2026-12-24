@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>FreshBite - Project Report</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm; }
+  body { font-family: Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.38; color: #222; }
+  h1 { font-size: 20pt; color: #FF6B35; margin: 0 0 2px; }
+  h2 { font-size: 12.5pt; color: #2D1B12; border-bottom: 2px solid #FF6B35; padding-bottom: 2px; margin: 13px 0 5px; }
+  .meta { color: #555; font-size: 9.5pt; margin-bottom: 6px; }
+  ul { margin: 3px 0 3px 18px; padding: 0; } li { margin-bottom: 1px; }
+  p { margin: 3px 0; }
+</style></head><body>
+
+<h1>FreshBite - Online Food Ordering</h1>
+<div class="meta">
+  <b>Student:</b> Payal Dubey (DAS015412) &nbsp;|&nbsp; <b>Task ID:</b> WD-EC-001 &nbsp;|&nbsp; <b>Company:</b> Data Alcott Systems - Free Web Development Internship Online<br>
+  <b>Live site:</b> https://payal-dubey.github.io/freshbite-food-ordering/ &nbsp;|&nbsp; <b>GitHub:</b> https://github.com/payal-dubey/freshbite-food-ordering
+</div>
+
+<h2>1. Objective</h2>
+<p>To design and build FreshBite, a fully functional frontend-only online food ordering website where users can browse restaurants, explore menus, add dishes to a cart, apply coupons, check out and track an order. The project simulates a real-world food delivery e-commerce platform and strengthens core skills in HTML, CSS and JavaScript without needing a database.</p>
+
+<h2>2. Technologies Used</h2>
+<ul>
+  <li><b>HTML5</b> - semantic structure for all pages (header, main, sections, footer, forms).</li>
+  <li><b>CSS3</b> - custom properties, Flexbox, Grid, animations, hover effects and media queries for responsive design.</li>
+  <li><b>JavaScript (vanilla, ES6)</b> - data arrays/objects, cart logic, hash-based routing, DOM rendering, form validation.</li>
+  <li><b>localStorage</b> - persists cart, wishlist, users, orders and reviews between visits.</li>
+  <li><b>Font Awesome and Google Fonts</b> (Fredoka, Nunito); <b>Git/GitHub</b> for version control and GitHub Pages for hosting.</li>
+</ul>
+<p>Design palette: warm orange #FF6B35, cream #FFF8F0 and dark brown #2D1B12, with a cozy, food-focused layout.</p>
+
+<h2>3. Features</h2>
+<p><b>Pages (10):</b> Home, Restaurant Listing, Menu, Product Detail, Shopping Cart, Checkout, Order Tracking, User Account (profile, order history, saved addresses, wishlist), Login/Register, About Us and Contact Us.</p>
+<p><b>Core features:</b></p>
+<ul>
+  <li>Restaurant categories and 8 restaurants with 24 dishes stored in JavaScript arrays.</li>
+  <li>Menu with images, descriptions, prices and dietary tags (Veg, Non-Veg, Vegan, Gluten-Free).</li>
+  <li>Add to cart, quantity adjustment, remove items, automatic price calculation (subtotal, discount, delivery fee, 5% tax, total).</li>
+  <li>Checkout with delivery address, payment method, delivery time slot and order summary.</li>
+  <li>Simulated login/register with validation and a persistent session.</li>
+</ul>
+<p><b>Bonus features:</b></p>
+<ul>
+  <li>Dietary filters, search, category chips and sorting; restaurant filters by cuisine, rating and price.</li>
+  <li>Coupons (FRESH20, WELCOME50, FREEDEL) and a free-delivery threshold.</li>
+  <li>Wishlist, customer reviews and star ratings, reorder from past orders.</li>
+  <li>Simulated payment gateway and simulated live order tracking (Placed &rarr; Preparing &rarr; Out for delivery &rarr; Delivered).</li>
+  <li>Fully responsive layout with a hamburger menu for mobile.</li>
+</ul>
+
+<h2>4. Learning Outcomes</h2>
+<ul>
+  <li>Structuring a multi-page experience as a single-page app using hash routing and DOM rendering.</li>
+  <li>Managing application state (cart, user, orders) with arrays, objects and localStorage.</li>
+  <li>Writing responsive CSS with Grid, Flexbox and media queries, and applying a consistent design system.</li>
+  <li>Validating forms, handling events with event delegation and writing reusable render functions.</li>
+  <li>Using Git and GitHub for version control and deploying a site with GitHub Pages.</li>
+</ul>
+
+<h2>5. Challenges Faced</h2>
+<ul>
+  <li><b>Keeping the UI in sync:</b> the cart count, quantity buttons, wishlist hearts and totals appear in many places, so every change re-renders the visible view.</li>
+  <li><b>Price logic:</b> coupons with minimum amounts, a maximum discount and free delivery needed careful ordering of calculations and edge-case checks.</li>
+  <li><b>Responsive design:</b> adapting cart items, checkout and the tracking stepper to small screens required extra media-query tuning.</li>
+  <li><b>No backend:</b> simulating login, payment and order tracking with timers and localStorage, while keeping the flow realistic.</li>
+</ul>
+
+<h2>6. Conclusion</h2>
+<p>FreshBite meets all the core requirements and several bonus features. It gave me hands-on experience building an end-to-end e-commerce flow, from browsing to order tracking, using only HTML, CSS and JavaScript.</p>
+</body></html>
