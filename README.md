@@ -4,7 +4,7 @@ A fully functional, frontend-only food ordering website built for the **Data Alc
 
 - **Task link:** https://www.freeinternships.in/blog/
 - **Live site:** https://payal-dubey.github.io/freshbite-food-ordering/
-- **Demo video:** _add your YouTube link here_
+- **Demo video:** https://youtu.be/FukFqp1Hums
 
 ## Tech stack
 HTML5 · CSS3 (Grid, Flexbox, media queries) · Vanilla JavaScript · Font Awesome · Google Fonts (Fredoka, Nunito). No database - data lives in JS arrays/objects, with `localStorage` for persistence.
